@@ -197,3 +197,93 @@ let nums   = [1, 2, 3, 4];                 // Array (also an object under the ho
 
 ---
 
+## Common Built-in Methods
+
+### String Methods
+
+```js
+let str = "Hello World";
+
+str.toLowerCase()        // "hello world"
+str.toUpperCase()        // "HELLO WORLD"
+str.split(" ")           // ["Hello", "World"]  — splits string into array by separator
+str.includes("World")    // true
+str.trim()               // removes whitespace from both ends: "  hi  " → "hi"
+str.replace("Hello", "Hey")  // "Hey World"
+```
+
+**`split` — string → array**
+```js
+"a,b,c".split(",")      // ["a", "b", "c"]
+"hello".split("")        // ["h", "e", "l", "l", "o"]
+```
+
+---
+
+### Array Methods
+
+**`join` — array → string** (opposite of split)
+```js
+["a", "b", "c"].join(",")   // "a,b,c"
+["Hello", "World"].join(" ") // "Hello World"
+```
+
+**`sort` — sorts in place**
+```js
+[3, 1, 2].sort()             // [1, 2, 3]  — works for strings by default
+[10, 9, 2].sort((a, b) => a - b)  // [2, 9, 10]  — for numbers, always pass a comparator
+["banana", "apple", "cherry"].sort()  // ["apple", "banana", "cherry"]
+```
+
+> Warning: `[10, 9, 2].sort()` without a comparator gives `[10, 2, 9]` — JS sorts numbers as strings by default. Always use `(a, b) => a - b` for numbers.
+
+**`map` — transforms every item, returns a new array**
+```js
+let nums = [1, 2, 3, 4];
+
+let doubled = nums.map(n => n * 2);
+// [2, 4, 6, 8]
+
+let users = [{ name: "Anurag" }, { name: "Alice" }];
+let names = users.map(user => user.name);
+// ["Anurag", "Alice"]
+```
+
+Key point: `map` never changes the original array — it always gives you a **new** one.
+
+**`filter` — keeps only items that pass a condition**
+```js
+let nums = [1, 2, 3, 4, 5];
+let evens = nums.filter(n => n % 2 === 0);
+// [2, 4]
+```
+
+**`find` — returns the first match (not an array)**
+```js
+let users = [{ name: "Anurag", age: 25 }, { name: "Alice", age: 22 }];
+let user = users.find(u => u.name === "Alice");
+// { name: "Alice", age: 22 }
+```
+
+**`forEach` — like map but just runs a side effect, returns nothing**
+```js
+[1, 2, 3].forEach(n => console.log(n));
+// 1
+// 2
+// 3
+```
+
+### Quick Reference
+
+| Method | Input | Output | Mutates original? |
+|--------|-------|--------|-------------------|
+| `split` | string | array | — (strings are immutable) |
+| `join` | array | string | No |
+| `sort` | array | array | **Yes** — sorts in place |
+| `map` | array | new array | No |
+| `filter` | array | new array | No |
+| `find` | array | single item or `undefined` | No |
+| `forEach` | array | `undefined` | No |
+
+---
+
