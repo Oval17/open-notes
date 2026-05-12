@@ -413,3 +413,168 @@ function isPowerOfTwoBitwise(n) {
 | isPowerOfTwo | O(log n) | O(1) |
 | isPowerOfTwo (bitwise) | O(1) | O(1) |
 | Binary Search | O(log n) | O(1) |
+
+---
+
+## Recursion
+
+Recursion is when a function **calls itself** to solve a smaller version of the same problem — until it hits a condition where it can answer directly without calling itself again.
+
+Every recursive function has two parts:
+
+| Part | What it does |
+|------|-------------|
+| **Base case** | The condition where the function stops and returns a direct answer |
+| **Recursive case** | Where the function calls itself with a smaller input |
+
+Without a base case, the function calls itself forever → stack overflow.
+
+```js
+function countdown(n) {
+  if (n <= 0) {          // base case — stop here
+    console.log("Done!");
+    return;
+  }
+  console.log(n);
+  countdown(n - 1);      // recursive case — smaller problem
+}
+
+countdown(3);
+// 3
+// 2
+// 1
+// Done!
+```
+
+### How the Call Stack Works
+
+Each recursive call is pushed onto the call stack and waits until the inner calls return.
+
+```js
+function factorial(n) {
+  if (n <= 1) return 1;            // base case
+  return n * factorial(n - 1);    // recursive case
+}
+
+factorial(4);
+```
+
+```
+factorial(4)  →  4 * factorial(3)
+                      3 * factorial(2)
+                              2 * factorial(1)
+                                      1         ← base case, start returning
+                              2 * 1 = 2
+                      3 * 2 = 6
+              4 * 6 = 24   ← final answer
+```
+
+Each call waits on the stack until the one below it resolves.
+
+### When to Use Recursion
+
+Recursion simplifies problems that are naturally **tree-shaped or self-similar** — where the same logic applies at every level.
+
+```
+Good use cases:          Bad use cases:
+─────────────────        ─────────────────────────────
+Tree traversal           Simple loops (just use a for loop)
+File system walking      Fibonacci (O(2ⁿ) — exponential blowup)
+Divide-and-conquer       Deep recursion on large inputs (stack overflow risk)
+```
+
+> Recursion can make code cleaner, but it doesn't automatically make it faster. A recursive Fibonacci blows up to O(2ⁿ) while the iterative version is O(n). Always consider whether a loop would do just as well.
+
+---
+
+## Search Algorithms
+
+### Linear Search
+
+Check every element one by one from left to right until you find the target — or reach the end.
+
+```js
+function linearSearch(arr, target) {
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] === target) return i;   // return the index where found
+  }
+  return -1;                           // not found
+}
+
+linearSearch([10, 3, 7, 2, 9], 7);   // 2  (index of 7)
+linearSearch([10, 3, 7, 2, 9], 5);   // -1 (not in array)
+```
+
+**Time complexity: O(n)**
+In the worst case (target is last or not present), you check every element.
+
+**When to use:** Works on **any array** — sorted or unsorted. For small arrays or one-off searches, it's perfectly fine.
+
+---
+
+### Binary Search
+
+Split the sorted array in half each time — if the middle element is too big, search left; too small, search right.
+
+**Requirement: the array must be sorted.**
+
+```js
+function binarySearch(arr, target) {
+  let left = 0;
+  let right = arr.length - 1;
+
+  while (left <= right) {
+    const mid = Math.floor((left + right) / 2);
+
+    if (arr[mid] === target) return mid;        // found it
+    if (arr[mid] < target)   left = mid + 1;   // target is in right half
+    else                     right = mid - 1;  // target is in left half
+  }
+
+  return -1;  // not found
+}
+
+binarySearch([2, 5, 8, 12, 16, 23, 38], 23);  // 5  (index of 23)
+binarySearch([2, 5, 8, 12, 16, 23, 38], 10);  // -1
+```
+
+**Walkthrough for target = 23:**
+```
+arr = [2, 5, 8, 12, 16, 23, 38]
+       0  1  2   3   4   5   6
+
+Step 1: left=0, right=6, mid=3 → arr[3]=12 < 23 → search right half
+Step 2: left=4, right=6, mid=5 → arr[5]=23 = 23 → found! return 5
+```
+
+**Time complexity: O(log n)**
+Each step cuts the search space in half — 7 items found in 2 steps, 1 million items found in ~20 steps.
+
+**When to use:** When the array is sorted and you need repeated searches — far faster than linear at scale.
+
+---
+
+### Linear vs Binary Search
+
+| | Linear Search | Binary Search |
+|---|---|---|
+| **Time** | O(n) | O(log n) |
+| **Requires sorted array?** | No | Yes |
+| **Best for** | Small arrays, unsorted data | Large sorted arrays |
+| **Worst case (n=1M)** | 1,000,000 checks | ~20 checks |
+
+---
+
+## Complexity Cheat Sheet
+
+| Algorithm | Time | Space |
+|-----------|------|-------|
+| Fibonacci (iterative) | O(n) | O(1) |
+| Fibonacci (recursive) | O(2ⁿ) | O(n) |
+| Factorial (iterative) | O(n) | O(1) |
+| Factorial (recursive) | O(n) | O(n) |
+| isPrime | O(√n) | O(1) |
+| isPowerOfTwo | O(log n) | O(1) |
+| isPowerOfTwo (bitwise) | O(1) | O(1) |
+| Linear Search | O(n) | O(1) |
+| Binary Search | O(log n) | O(1) |
