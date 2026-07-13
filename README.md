@@ -8,6 +8,7 @@ A personal collection of notes across various tech domains.
 
 - [🧠 Data Structures & Algorithms](#-data-structures--algorithms)
 - [🌐 Web Development](#-web-development)
+- [🐹 GoLang](#-golang)
 
 ---
 
@@ -20,5 +21,11 @@ A personal collection of notes across various tech domains.
 ## 🌐 Web Development
 
 [Go to Web Dev Notes](./WebDev/)
+
+---
+
+## 🐹 GoLang
+
+[Go to GoLang Notes](./GoLang/)
 
 ---
